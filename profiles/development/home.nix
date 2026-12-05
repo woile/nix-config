@@ -29,6 +29,7 @@
       "assembly"
       "zed-python-refactoring"
       "d2"
+      "env"
       "nix"
       "http"
       "jinja2"
@@ -53,6 +54,10 @@
     userKeymaps = (builtins.fromJSON (builtins.readFile ../../programs/zed-editor/keymaps.json));
   };
 
+  programs.gram = {
+    enable = true;
+    extraPackages = with pkgs; [ tombi ];
+  };
   programs.poetry = {
     enable = false;
     settings = {
