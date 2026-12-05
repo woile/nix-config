@@ -68,19 +68,41 @@
   # network diagnostics
   programs.trippy.enable = false;
 
-  programs.firefox.enable = true;
-  programs.firefox.nativeMessagingHosts = [
-    pkgs.firefoxpwa
-    pkgs.kdePackages.plasma-browser-integration
-  ];
-  programs.firefox.profiles.default = {
-    id = 0;
-    name = "default";
-    isDefault = true;
-    settings = {
-      # Enable WebGPU core API
-      "dom.webgpu.enabled" = true;
-      "gfx.webrender.all" = true;
+  programs.firefox = {
+    enable = true;
+
+    nativeMessagingHosts = [
+      pkgs.firefoxpwa
+      pkgs.kdePackages.plasma-browser-integration
+    ];
+
+    policies.ExtensionSettings = {
+      # Spanish (Spain) Dictionary
+      "es-AR@dictionaries.addons.mozilla.org" = {
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/diccionario-espa%C3%B1ol-argentina/latest.xpi";
+        installation_mode = "force_installed";
+      };
+      # Dutch Dictionary
+      "nl-NL@dictionaries.addons.mozilla.org" = {
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/woordenboek-nederlands/latest.xpi";
+        installation_mode = "force_installed";
+      };
+      # Portuguese (Portugal) Dictionary
+      "pt-PT@dictionaries.addons.mozilla.org" = {
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/european-portuguese-spellcheck/latest.xpi";
+        installation_mode = "force_installed";
+      };
+    };
+
+    profiles.default = {
+      id = 0;
+      name = "default";
+      isDefault = true;
+      settings = {
+        # Enable WebGPU core API
+        "dom.webgpu.enabled" = true;
+        "gfx.webrender.all" = true;
+      };
     };
   };
 
