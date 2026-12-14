@@ -26,7 +26,7 @@
 
   programs.bandwhich.enable = true;
   programs.captive-browser.enable = true;
-  programs.captive-browser.interface = "wlp2s0";
+  programs.captive-browser.interface = "wlp99s0";
   programs.starship.enable = true;
 
   # automatic timezone, DISABLED: DIGI IP point to Romania
