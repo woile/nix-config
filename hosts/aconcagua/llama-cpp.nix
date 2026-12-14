@@ -204,7 +204,7 @@
   systemd.services.llama-cpp = {
     environment = {
       # Spoof a widely supported architecture if ROCm doesn't natively map gfx1151
-      HSA_OVERRIDE_GFX_VERSION = "11.5.1";
+      HSA_OVERRIDE_GFX_VERSION = "11.5.0";
       # Direct the Vulkan driver to use systemd's pre-created writable cache
       XDG_CACHE_HOME = "/var/cache/llama-cpp";
       MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
