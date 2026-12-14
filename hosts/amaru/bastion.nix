@@ -155,7 +155,7 @@ in
 
     # Authentication
     services.kanidm = {
-      package = pkgs.kanidm_1_11.withSecretProvisioning;
+      package = pkgs.kanidm_1_12.withSecretProvisioning;
 
       server = {
         enable = true;
@@ -211,6 +211,8 @@ in
               "media_admin"
               "vpn_users"
               "ldap_users"
+              # "ai_users"
+              # "ai_admins"
             ];
           };
           larita = {
@@ -219,6 +221,7 @@ in
             groups = [
               "media_users"
               "vpn_users"
+              # "ai_users"
             ];
           };
           susana = {
@@ -227,6 +230,7 @@ in
             groups = [
               "media_users"
               "vpn_users"
+              # "ai_users"
             ];
           };
         };
@@ -244,26 +248,56 @@ in
           ldap_users = {
             overwriteMembers = false;
           };
+          # ai_users = {
+          #   overwriteMembers = false;
+          # };
+          # ai_admins = {
+          #   overwriteMembers = false;
+          # };
         };
-        systems.oauth2.netbird = {
-          displayName = "Netbird VPN";
-          originLanding = "https://${vpnDomain}";
-          originUrl = [
-            "https://${vpnDomain}/auth"
-            "https://${vpnDomain}/silent-renew"
-            # Allow NetBird Reverse Proxy SSO callback
-            "https://${vpnDomain}/api/reverse-proxy/callback"
-          ];
-          enableLocalhostRedirects = true;
-          public = true; # Required for Netbird's Single Page App (Dashboard)
-          scopeMaps = {
-            vpn_users = [
-              "openid"
-              "profile"
-              "email"
-              "offline_access"
+        systems.oauth2 = {
+          netbird = {
+            displayName = "Netbird VPN";
+            originLanding = "https://${vpnDomain}";
+            originUrl = [
+              "https://${vpnDomain}/auth"
+              "https://${vpnDomain}/silent-renew"
+              # Allow NetBird Reverse Proxy SSO callback
+              "https://${vpnDomain}/api/reverse-proxy/callback"
             ];
+            enableLocalhostRedirects = true;
+            public = true; # Required for Netbird's Single Page App (Dashboard)
+            scopeMaps = {
+              vpn_users = [
+                "openid"
+                "profile"
+                "email"
+                "offline_access"
+              ];
+            };
           };
+
+          # librechat = {
+          #   displayName = "LibreChat";
+          #   originLanding = "https://chat.${proxySubdomain}";
+          #   originUrl = [
+          #     "https://chat.${proxySubdomain}/auth"
+          #     "https://chat.${proxySubdomain}/api/admin/oauth/openid/callback"
+          #     "https://chat.${proxySubdomain}/oauth/openid/callback"
+          #   ];
+          #   enableLocalhostRedirects = true;
+          #   public = true;
+          #   scopeMaps = {
+          #     ai_users = [
+          #       "openid"
+          #       "profile"
+          #       "email"
+          #       "offline_access"
+          #       "ai_users"
+          #     ];
+          #   };
+          # };
+
         };
       };
     };
@@ -353,6 +387,7 @@ in
           # NETBIRD_AGENT_NETWORK_ONLY = false;
           NETBIRD_CLOUD = false;
           NETBIRD_LICENSED = false;
+          NETBIRD_ANNOUNCEMENT = "";
         };
       };
     };
