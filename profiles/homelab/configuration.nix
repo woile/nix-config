@@ -2,7 +2,7 @@
 {
 
   # mDNS for local services discovery
-  services.avahi.allowInterfaces = [
+  services.avahi.settings.server.allow-interfaces = [
     "eth0"
     "nb-wt0"
   ];
@@ -47,7 +47,7 @@
   vpnNamespaces.proton = {
     enable = true;
     wireguardConfigFile = "/data/.secret/vpn/purmamarca-ES-81.conf";
-    accessibleFrom = [
+    allowedIngress = [
       "192.168.1.0/24" # home LAN
       "100.82.0.0/16" # netbird
       "100.100.0.0/16" # ??
