@@ -38,37 +38,11 @@
     # Caps pinned memory to 112 GiB (16GiB left for the OS)
     "ttm.pages_limit=29360128"
 
-    # ─── AMDGPU STABILITY (Strix Point essential fixes) ──────────────
-    # Disable PSR (Panel Self Refresh, 0x10) and DSC (Display Stream Compression, 0x4).
-    # Fixes screen glitches on Strix Point. Safer than 0x104 which skips PSR.
-    # Disabled for laptop battery life because it allows the GPU to sleep when the screen is static
-    # "amdgpu.dcdebugmask=0x14"
-
-    # Fixes "mes ring buffer is full" kernel errors on Strix.
-    # Tradeoff: disabling CWSR slightly impacts GPU power state transitions.
-    # "amdgpu.cwsr_enable=0"
-
     # ─── GPU POWER MANAGEMENT ────────────────────────────────────────────────────
-    # Bootstrap APM: improves APU-level power management on integrated graphics.
-    # "amdgpu.bapm=0"
-
-    # Active State Power Management for the GPU's PCIe link.
-    # Disabled to avoid input lag.
-    # "amdgpu.aspm=0"
-
-    # Disable autosuspend for Bluetooth USB devices.
-    # "btusb.enable_autosuspend=0"
-
-    # ─── PCIe POWER MANAGEMENT ───────────────────────────────────────────────────
-    # Force PCIe ASPM negotiation and use the most aggressive power policy.
-    # Helps all PCIe-attached devices (NVMe, WiFi, etc.) reach low-power states
-    # before the PMC can gate the SoC — directly addresses the S0ix blocker.
-    # "pcie_aspm.policy=powersupersave"
-
-    # ─── USB AUTOSUSPEND ─────────────────────────────────────────────────────────
-    # Allow USB devices to autosuspend after 1 second of inactivity.
-    # XHCI controllers staying active is one of the most common S0ix blockers.
-    # "usbcore.autosuspend=1"
+    # Prevent MT7922 PCIe L1 ASPM power transitions from stalling shared Wi-Fi/BT MCU
+    "mt7921e.disable_aspm=1"
+    # Prevent btusb from autosuspending the MT7922 BT interface
+    "btusb.enable_autosuspend=0"
   ];
 
   boot.initrd.luks.devices."luks-6505edc5-61f3-4598-a3ef-2c20f4fcc236".device =
