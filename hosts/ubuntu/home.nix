@@ -33,6 +33,7 @@
     kubeseal
     bashInteractive
     opentofu
+    ripgrep
   ];
   programs.starship.enable = true;
   # load home-manager untracked functions

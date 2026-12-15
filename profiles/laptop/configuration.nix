@@ -9,6 +9,7 @@
     # used to sign PDF by okular
     nss_latest
 
+    ripgrep
     # TUI
     systemctl-tui
   ];
